@@ -379,6 +379,22 @@ page's history was found by measurement and missed by looking.
   foreign digital bank with a US national charter, via acquisition, 20 Nov). None sells FI USD
   clearing; mentioned in the OCC card only.
 
+- **30 Nov: base, sweep and a correction.** Branched off `claude/augustus-landscape-refresh-2026-11-23`
+  (`main` still lacks the dashboard); live artifact and that branch's fragment identical bar a trailing
+  newline. Egnyte at 11 versions before upload. AlphaSense `auto` returned in ~2 min and was the only paid
+  source that completed: `ask_news`, `ask_cortex`, `ask_third_party_research` and `ask_expert_transcripts`
+  all sat on their first activity line for 20+ minutes with no progress and were abandoned. If that
+  recurs, dispatch them first thing and do the AlphaSense/WebSearch work while they run, so a stall
+  costs nothing. InsiderScore still unattached. Harness note: foreground `sleep N` is blocked outright
+  now; run waits with `run_in_background: true`.
+- **Correction: Bridge (Stripe) is not charterless.** It has held OCC preliminary conditional approval
+  for Bridge National Trust Bank, N.A. since 12 Feb 2026 (CD #1365); the board carried "None — operates
+  through partner banks" for months. Third correction needed on this board — when an entry says
+  "no charter", search the OCC decisions list before carrying it forward.
+- **Swift ledger counts don't reconcile.** AlphaSense (BigGo / crypto.news, 25 Nov) says 17 banks live;
+  Sibos-era coverage says 13 live plus six committed. The card carries the named roster and flags the
+  discrepancy rather than picking a number.
+
 ## Watchlist — the dated risks
 
 | What | When | Why it matters |
@@ -386,8 +402,8 @@ page's history was found by measurement and missed by looking.
 | TCH tokenized deposit network | H1 2027; tech partner (Quant) picked 24 Sep 2026 | Makes 24/7 USD settlement table stakes for anyone banking a member |
 | Cari Network production launch | targeted end of 2026 | Same threat as TCH, one tier down at the regional/community-bank level; now bank-funded ($32.5m, 2 Sep 2026) with 30+ member banks and a live pilot |
 | 21-bank shared dollar stablecoin (Project Faro) | 1H 2027; ~$270m committed 10 Nov 2026 | Same, for the stablecoin leg |
-| Swift shared ledger rollout | ongoing; live USD transfer 4 Oct 2026, 19+ banks expected by end-2026 across five currencies | Hands incumbents the multi-bank reach Augustus expected to own |
-| ICBA v. OCC (DDC) | filed 2 Oct 2026 | Seeks to void the Mar 2026 final rule and Interpretive Letter 1176 behind **national trust** charters for largely non-fiduciary firms. Hits Lorum (pending), Anchorage and Circle; does **not** reach the full-service charters held by Augustus, OpenReserve, Revolut, Erebor or Column. A win for the ICBA makes Augustus's charter scarcer; a loss entrenches the cheap route |
+| Swift shared ledger rollout | ongoing; live USD transfer 4 Oct 2026; reported out of pilot 25 Nov 2026 (13–17 banks live, counts differ), 19+ expected by end-2026 | Hands incumbents the multi-bank reach Augustus expected to own |
+| ICBA v. OCC (DDC) | filed 2 Oct 2026 | Seeks to void the Mar 2026 final rule and Interpretive Letter 1176 behind **national trust** charters for largely non-fiduciary firms. Hits Lorum (pending), Anchorage, Circle and Bridge (conditional, Feb 2026); does **not** reach the full-service charters held by Augustus, OpenReserve, Revolut, Erebor or Column. A win for the ICBA makes Augustus's charter scarcer; a loss entrenches the cheap route |
 | OpenReserve capital raise | by Sep 2027 (corrected — not 12 months from the Apr 2026 seed); targets opening by Mar 2028 | $210m paid-in and 12% Tier 1, or the charter approval lapses |
 | Revolut FDIC + Fed approvals | targeting 1H 2027 | Turns a conditional approval into a real bank |
 | Lorum OCC trust decision | filed 31 Mar 2026 | A Fed account would end its partner-bank dependency — but SCOTUS left master accounts discretionary (Custodia cert denied 16 Nov 2026) |
