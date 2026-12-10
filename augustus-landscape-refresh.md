@@ -123,6 +123,9 @@ files, not a public-data judgement.
    with `SendUserFile` to be dropped in by hand. Two things matter here:
    - Use the **standalone** file, never the artifact fragment. The fragment has
      no doctype or `<head>` and will not render correctly opened off a drive.
+   - The PDF goes to the same folder as `augustuscompetitivelandscape.pdf`.
+     Upload **only** to `07. Competitors` — not to the market data or industry
+     analysis folders.
    - Keep the filename **exactly** `augustuscompetitivelandscape.html` (no
      separators — that is how it was first saved). Uploading to the same path
      adds a new **version**; changing the name creates a duplicate and the team
@@ -134,10 +137,17 @@ files, not a public-data judgement.
 7. **Commit on a dated branch** named `claude/augustus-landscape-refresh-YYYY-MM-DD`
    and open a **draft** PR. Pick the base carefully — this is the one thing that
    has gone consistently wrong:
-   - Branch off **whichever ref already contains `augustus-competitive-landscape.html`**.
-     Check the default branch first; if the dashboard is not there yet, branch off
-     the newest existing `claude/augustus-landscape-refresh-*` branch instead, and
+   - Branch off **whichever ref has the build tooling** — test for
+     `prerender.mjs`, not for the dashboard file. Check the default branch
+     first; if the tooling is not there yet, branch off
+     `claude/correspondent-banking-competitors-78tsyr`, which carries it, and
      set that same branch as the PR's base.
+   - **Test for the tooling, not the dashboard.** On 7 Dec this rule still said
+     "whichever ref contains `augustus-competitive-landscape.html`", so that run
+     branched off 30 Nov — which had the dashboard but not the hardening — and
+     published a file that renders blank where scripts do not run, undoing the
+     fix a week after it shipped. Any ref with the dashboard will pass the old
+     test; only a ref with `prerender.mjs` can actually build.
    - Branching off a base that lacks the dashboard makes the whole file read as
      new, so the PR shows ~3,000 added lines instead of the week's actual delta.
    - Never push to `claude/correspondent-banking-competitors-78tsyr`; that branch
@@ -445,6 +455,27 @@ page's history was found by measurement and missed by looking.
   Sibos-era coverage says 13 live plus six committed. The card carries the named roster and flags the
   discrepancy rather than picking a number.
 
+- **7 Dec: base and sweep.** Branched off `claude/augustus-landscape-refresh-2026-11-30` (`main` still lacks
+  the dashboard); live artifact and that branch's fragment identical bar the injected wrapper. Egnyte at 12
+  versions before upload. Dispatching all five async jobs first (per the 30 Nov note) worked: every paid
+  source completed this week — AlphaSense `auto` ~3 min, `ask_third_party_research` ~3 min,
+  `ask_expert_transcripts` ~3 min, `ask_news` ~6 min, `ask_cortex` ~7 min. Cortex found nothing new beyond a
+  30 Nov `bankcharterpipeline.html` dashboard under `.../Augustus/05. Market Data and Industry Analysis/Bank Charter Pipeline/`.
+  Expert corpus still has no call naming OpenReserve, Lorum, Erebor or Augustus (Tegus coverage stops Jan 2026).
+  InsiderScore still unattached. `theblock.co` does not resolve from WebFetch in the sandbox.
+- **News-date column is 74px, nowrap.** A range like "1–3 Dec 2026" risks clipping; use a single date and
+  put the range in the headline.
+- **Broker notes misdate events.** A 30 Nov JPMorgan Research note gave Coinbase's final OCC approval as
+  28 Nov; the OCC register says 6 Nov (opened 9 Nov). Same pattern as the Latham/GENIUS note — check the
+  agency record before changing a charter date.
+- **Customer-side charter to watch: Payward (Kraken).** Conditional OCC national trust charter, 4 Dec 2026,
+  custody-scoped. Kraken is an Augustus euro-clearing customer, so this is flagged for a human rather than
+  scored; a trust charter does not give Kraken its own dollar clearing.
+- **Possible addition awaiting a human call: Singapore Gulf Bank (SGB Net).** Bahrain-licensed digital bank
+  running 24/7 USD settlement for institutional crypto clients; went live 3–4 Dec 2026 with Blockchain.com for
+  shared APAC OTC clients. Offshore, crypto-institution-focused and not a US-chartered clearer, so not added on
+  a routine refresh — but it sells 24/7 dollar settlement to the same exchange tier Augustus clears for.
+
 ## Watchlist — the dated risks
 
 | What | When | Why it matters |
@@ -456,4 +487,5 @@ page's history was found by measurement and missed by looking.
 | ICBA v. OCC (DDC) | filed 2 Oct 2026 | Seeks to void the Mar 2026 final rule and Interpretive Letter 1176 behind **national trust** charters for largely non-fiduciary firms. Hits Lorum (pending), Anchorage, Circle and Bridge (conditional, Feb 2026); does **not** reach the full-service charters held by Augustus, OpenReserve, Revolut, Erebor or Column. A win for the ICBA makes Augustus's charter scarcer; a loss entrenches the cheap route |
 | OpenReserve capital raise | by Sep 2027 (corrected — not 12 months from the Apr 2026 seed); targets opening by Mar 2028 | $210m paid-in and 12% Tier 1, or the charter approval lapses |
 | Revolut FDIC + Fed approvals | targeting 1H 2027 | Turns a conditional approval into a real bank |
+| World Liberty OCC trust charter | pending; USD1 depeg 28–29 Nov 2026, OCC review announced 2 Dec | First test of whether a stablecoin incident slows the trust-charter pipeline the ICBA is already suing over |
 | Lorum OCC trust decision | filed 31 Mar 2026 | A Fed account would end its partner-bank dependency — but SCOTUS left master accounts discretionary (Custodia cert denied 16 Nov 2026) |
