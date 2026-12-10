@@ -12,14 +12,12 @@ and leaving one stale is the main way this goes wrong.
 | Output | Where | Note |
 |---|---|---|
 | Live artifact | https://claude.ai/code/artifact/9d2bf9d0-bcfb-4bcc-968f-6ead3bcb24f0 | Republish to this URL so the shared link never changes |
-| Egnyte copy | `/Shared/Research/02. Private Companies/01. Portfolio Companies/Augustus/07. Competitors/augustuscompetitivelandscape.html` | This is `Y:\02. Private Companies\…` on the mapped drive — `Y:` is `/Shared/Research`. The PDF sits beside it |
+| Egnyte copy | `/Shared/Research/02. Private Companies/01. Portfolio Companies/Augustus/07. Competitors/augustuscompetitivelandscape.html` | This is `Y:\02. Private Companies\…` on the mapped drive — `Y:` is `/Shared/Research` |
 | Repo | dated branch + draft PR in `vwmak/tigerglobal` | The reviewable diff |
 
 **Source:** `augustus-competitive-landscape.html` (artifact fragment — no doctype/head)
 **Standalone:** `augustus-competitive-landscape-standalone.html` (generated, never hand-edited)
-**PDF:** `augustus-competitive-landscape.pdf` (generated, the read-anywhere fallback)
 **Build:** `python3 build-standalone.py augustus-competitive-landscape.html`
-**PDF build:** `node make-pdf.mjs <standalone> augustus-competitive-landscape.pdf`
 **Verify:** `node verify-standalone.mjs <standalone>` — must pass before anything ships
 
 ## The standalone must render with no network and no scripts
@@ -71,6 +69,31 @@ Nothing else needs touching for a content refresh.
 | `DATA` | array of entries | scores, one-liner, evidence prose, `news`, `charter`, `label` |
 | `METRICS` | competitor `id` | `pos` (positioning summary) and `rows` (key metrics) |
 | `CHARTERS` | competitor `id` | charter instrument, approval stage, dates — challengers only |
+| `MODEL` | competitor `id` | `cls` (monetisation class) and `c`, the seven capability values driving the business-model fit section |
+| `CAPS` | ordered array | the seven capability definitions, in the order `MODEL.c` uses |
+
+### Business-model fit
+
+Added 10 Dec 2026, merging the AI-native bank comp set (which the user then
+retired as redundant). It answers a different question from the overlap score:
+**could** a rival do what Augustus does, rather than **is** it selling against
+Augustus. The seven capabilities come from the comp set's charter-capability
+and four-claim moat analysis.
+
+Values are `yes` today, `open` once the charter is final, `cond` for eligible
+but not assured, and `no` for structurally foreclosed; they weigh 1, 1, 0.5 and
+0 against Augustus's own profile, out of 7. Augustus is the reference row and
+scores 7.0 by construction. A trust charter forecloses insured deposits,
+lending and the discount window outright, so **no trust-chartered rival can
+exceed 4.0** however closely its pitch matches — that ceiling is the section's
+main structural point, and it is why Lorum reads as the top narrative threat
+while scoring 2.5 on capability.
+
+Capability is read from charter class and public filings. It is **not** a
+judgement about intent, and it is not a second overlap score — when editing,
+keep it structural. The "read" paragraph under the table is **derived at render
+time** from the gap between capability and overlap, so it can never contradict
+the scores after a rescore; do not hand-write it.
 
 Scores are `traction`, `tech` and `overlap`, each 0–10; the rubric is stated in
 the "How to read the scores" section of the page and must keep matching whatever
@@ -106,7 +129,7 @@ files, not a public-data judgement.
 3. **Add or retire competitors.** New OCC charters and new consortia are the two
    recurring sources of additions. Retire an entry only if the company is gone
    or the overlap has genuinely lapsed, never to tidy the list.
-4. **Rebuild the standalone and the PDF**, then verify. `verify-standalone.mjs`
+4. **Rebuild the standalone**, then verify. `verify-standalone.mjs`
    is the gate: it asserts all 23 rows, 24 marks, 23 bars and a populated
    dossier render with JavaScript disabled *and* the network cut, in both
    themes, and that the file references nothing external. If it fails, the
@@ -114,7 +137,7 @@ files, not a public-data judgement.
 5. **Publish** to the existing artifact URL, so the shared link keeps working:
    `action: "read"` it first (a publish to an artifact the session has not read
    is refused), then publish with `url` set and `favicon` omitted.
-6. **Upload the standalone build and the PDF to Egnyte**, to the folder in the
+6. **Upload the standalone build to Egnyte**, to the folder in the
    table above. `mcp__Egnyte__get_upload_url` plus a `curl` of the file is the
    cheap path; `mcp__Egnyte__upload_file` takes the content inline, which the
    standalone is now far too large to pass. If the upload host is blocked by
@@ -123,9 +146,9 @@ files, not a public-data judgement.
    with `SendUserFile` to be dropped in by hand. Two things matter here:
    - Use the **standalone** file, never the artifact fragment. The fragment has
      no doctype or `<head>` and will not render correctly opened off a drive.
-   - The PDF goes to the same folder as `augustuscompetitivelandscape.pdf`.
-     Upload **only** to `07. Competitors` — not to the market data or industry
-     analysis folders.
+   - Upload **only** to `07. Competitors` — not to the market data or industry
+     analysis folders. **Do not produce a PDF**: asked for and declined on
+     10 Dec 2026, the HTML is the only deliverable.
    - Keep the filename **exactly** `augustuscompetitivelandscape.html` (no
      separators — that is how it was first saved). Uploading to the same path
      adds a new **version**; changing the name creates a duplicate and the team
@@ -181,6 +204,14 @@ page's history was found by measurement and missed by looking.
 
 ## Things already learned the hard way
 
+- **The AI-native bank comp set was merged in and its Routine retired (10 Dec 2026).**
+  It tracked Augustus, Erebor, OpenReserve, Lorum, Catena Labs and Agora in a
+  separate weekly job writing to `05. Market Data and Industry Analysis`. Its
+  structural analysis became the business-model fit section; Catena Labs and
+  Agora became dashboard entries (both OCC preliminary conditional trust
+  charters, 18 Sep 2026); its figures enriched the Erebor dossier. Anything that
+  job used to cover is this one's job now, so a comp-set fact with no home in
+  `DATA`, `METRICS`, `CHARTERS` or `MODEL` is a gap, not a reason to skip it.
 - **"I can't read the file" is a rendering-environment bug, not a content bug.**
   Reported twice before it was diagnosed. The file was intact every time —
   correct bytes in Egnyte, valid structure, good contrast in both themes — and

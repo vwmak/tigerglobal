@@ -30,6 +30,7 @@ if (refs.length) fails.push(`render-blocking external refs: ${refs.join(', ')}`)
 if (!/^<!doctype html>/i.test(src)) fails.push('missing doctype');
 if (!/<meta charset/i.test(src)) fails.push('missing charset');
 
+const counts = [];
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 
 async function check(label, { js, offline, scheme }) {
@@ -54,6 +55,7 @@ async function check(label, { js, offline, scheme }) {
       marks: document.querySelectorAll('#matrix .mark').length,
       bars: document.querySelectorAll('.bar-row').length,
       dossier: (document.getElementById('dossier')?.innerText || '').trim().length,
+      fit: document.querySelectorAll('#fit-body tr').length,
       h1: document.querySelector('h1')?.textContent.trim() || '',
       matrixVisible: vis(document.getElementById('matrix')),
       font: getComputedStyle(document.body).fontFamily,
@@ -62,11 +64,16 @@ async function check(label, { js, offline, scheme }) {
   });
 
   const bad = [];
-  if (m.rows !== 23) bad.push(`rows=${m.rows} (want 23)`);
-  if (m.marks !== 24) bad.push(`marks=${m.marks} (want 24)`);
-  if (m.bars !== 23) bad.push(`bars=${m.bars} (want 23)`);
+  // Counts are derived, not hardcoded: a hardcoded 23 silently goes stale the
+  // first time a competitor is added, which is exactly the kind of drift this
+  // file exists to catch. What must hold is the relationship between them.
+  if (m.rows < 20) bad.push(`rows=${m.rows} (want >=20)`);
+  if (m.marks !== m.rows + 1) bad.push(`marks=${m.marks}, rows=${m.rows} (want marks = rows + 1 for Augustus)`);
+  if (m.bars !== m.rows) bad.push(`bars=${m.bars}, rows=${m.rows} (want equal)`);
+  if (m.fit !== m.rows + 1) bad.push(`fit rows=${m.fit}, rows=${m.rows} (want fit = rows + 1 for Augustus)`);
   if (m.dossier < 300) bad.push(`dossier text=${m.dossier} (want >300)`);
   if (m.text < 15000) bad.push(`visible text=${m.text} (want >15000)`);
+  counts.push({ label, rows: m.rows, marks: m.marks, bars: m.bars, fit: m.fit });
   if (!m.matrixVisible) bad.push('matrix has no height');
   if (m.overflow) bad.push('horizontal overflow at 1340px');
   if (errs.length) bad.push(`page errors: ${errs.join('; ')}`);
@@ -76,7 +83,7 @@ async function check(label, { js, offline, scheme }) {
     `${bad.length ? 'FAIL' : 'ok  '} ${label.padEnd(26)} ` +
     `text=${String(m.text).padStart(6)} rows=${String(m.rows).padStart(2)} ` +
     `marks=${String(m.marks).padStart(2)} bars=${String(m.bars).padStart(2)} ` +
-    `dossier=${String(m.dossier).padStart(5)}`,
+    `fit=${String(m.fit).padStart(2)} dossier=${String(m.dossier).padStart(5)}`,
   );
   await ctx.close();
 }
@@ -89,6 +96,16 @@ await check('JS + offline (light)', { js: true, offline: true, scheme: 'light' }
 await check('JS + offline (dark)', { js: true, offline: true, scheme: 'dark' });
 
 await browser.close();
+
+// The no-JS render must be identical to the interactive one, not merely present.
+const first = counts[0];
+for (const c of counts.slice(1)) {
+  for (const k of ['rows', 'marks', 'bars', 'fit']) {
+    if (c[k] !== first[k]) {
+      fails.push(`[${c.label}] ${k}=${c[k]} but [${first.label}] ${k}=${first[k]} — renders disagree`);
+    }
+  }
+}
 
 if (fails.length) {
   console.error('\n' + fails.length + ' failure(s):\n  ' + fails.join('\n  '));

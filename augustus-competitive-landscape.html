@@ -262,6 +262,23 @@
   .bar-val { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-2); text-align: right; }
   @media (max-width: 560px) { .bar-row { grid-template-columns: 106px minmax(0, 1fr) 30px; } }
 
+  /* Business-model fit: capability grid. Scoped to #fit so the shared
+     table rules above keep working untouched. */
+  #fit { min-width: 940px; }
+  #fit td.cap, #fit th.cap { text-align: center; width: 62px; padding-left: 4px; padding-right: 4px; }
+  #fit th.cap { white-space: normal; line-height: 1.25; }
+  .cap-mark { font-family: "IBM Plex Mono", monospace; font-size: 13px; line-height: 1; }
+  .cap-yes  { color: var(--ov-high); font-weight: 600; }
+  .cap-open { color: var(--ov-mid); }
+  .cap-cond { color: var(--ink-2); }
+  .cap-no   { color: var(--muted); }
+  .fit-score { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+  .fit-bar { display: block; height: 6px; margin-top: 3px; background: var(--surface-2); border: 1px solid var(--border); }
+  .fit-bar > span { display: block; height: 100%; background: var(--ov-mid); }
+  .fit-class { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+  .fit-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; align-items: baseline; }
+  .fit-legend span.k { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-2); }
+
   .table-scroll { overflow-x: auto; border: 1px solid var(--border); }
   table { border-collapse: collapse; width: 100%; min-width: 880px; font-size: 13.5px; }
   thead th {
@@ -315,9 +332,9 @@
       <span class="subject-tag">Augustus · Series B · $180M @ $1B</span>
     </div>
     <h1>Augustus Competitive Landscape</h1>
-    <p class="lede">Twenty-three institutions are building some version of always-on dollar
+    <p class="lede">Twenty-five institutions are building some version of always-on dollar
       settlement; six are selling Augustus's actual product — a chartered balance sheet that
-      lets a foreign bank clear USD without a correspondent chain. No scores moved this week and no entries were corrected. The week's charter news sits close to home: the OCC conditionally approved a national trust bank for Payward, Kraken's parent, on 4 Dec — Kraken is one of Augustus's live euro-clearing customers, but the charter is custody-scoped, so it does not give Kraken its own dollar clearing. World Liberty's USD1 briefly lost its peg over 28–29 Nov and the Comptroller told the House the OCC will look into it while its trust charter is pending, and Highnote filed for a full-service insured national bank. JPMorgan's Kinexys picked up a second network use — Mastercard Fast Funds seven-day card settlement in Asia-Pacific with PhotonPay as the pilot. Circle signed three emerging-market exploration deals and Mastercard pushed BVNK into Latin America, none of them live at scale. Expert-call and internal sweeps again found nothing on OpenReserve. Click any competitor for its scores, evidence and headlines.</p>
+      lets a foreign bank clear USD without a correspondent chain. No scores moved this week and no entries were corrected. Two entries were added this week from the AI-native bank comp set, both holding OCC preliminary conditional trust charters granted on 18 Sep 2026: Catena Labs, which governs what AI agents may do with money, and Agora, the AUSD issuer moving its issuance onshore. Neither competes for FI clearing; both are plausible customers. The new <em>business-model fit</em> section below separates what a rival could structurally do from what it is actually selling — the two diverge in both directions, and a trust charter caps any rival at 4.0 of 7 however closely the pitch matches. The week's charter news sits close to home: the OCC conditionally approved a national trust bank for Payward, Kraken's parent, on 4 Dec — Kraken is one of Augustus's live euro-clearing customers, but the charter is custody-scoped, so it does not give Kraken its own dollar clearing. World Liberty's USD1 briefly lost its peg over 28–29 Nov and the Comptroller told the House the OCC will look into it while its trust charter is pending, and Highnote filed for a full-service insured national bank. JPMorgan's Kinexys picked up a second network use — Mastercard Fast Funds seven-day card settlement in Asia-Pacific with PhotonPay as the pilot. Circle signed three emerging-market exploration deals and Mastercard pushed BVNK into Latin America, none of them live at scale. Expert-call and internal sweeps again found nothing on OpenReserve. Click any competitor for its scores, evidence and headlines.</p>
   </header>
 
   <section class="panel" aria-labelledby="matrix-h">
@@ -396,6 +413,45 @@
       </table>
     </div>
     <p class="tiny" id="tbl-count"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="fit-h">
+    <div class="panel-head">
+      <h2 id="fit-h">Business-model fit</h2>
+      <p class="note">Whether a rival <em>could</em> do what Augustus does, which is a different
+        question from whether it is selling against Augustus today. Seven capabilities decide it,
+        and charter class decides most of them. Sorted by fit; click a row for its dossier.</p>
+    </div>
+    <div class="table-scroll">
+      <table id="fit">
+        <thead>
+          <tr>
+            <th>Competitor</th>
+            <th>Monetisation</th>
+            <th class="cap" id="cap-h-dep">Insured deposits</th>
+            <th class="cap" id="cap-h-lend">Lending</th>
+            <th class="cap" id="cap-h-cb">Central-bank settlement</th>
+            <th class="cap" id="cap-h-intra">Intraday credit</th>
+            <th class="cap" id="cap-h-dw">Discount window</th>
+            <th class="cap" id="cap-h-always">24/7 settlement</th>
+            <th class="cap" id="cap-h-neutral">Neutral rail</th>
+            <th>Fit with Augustus</th>
+          </tr>
+        </thead>
+        <tbody id="fit-body"></tbody>
+      </table>
+    </div>
+    <div class="fit-legend" aria-hidden="true">
+      <span class="k"><span class="cap-mark cap-yes">\u25cf</span> yes today</span>
+      <span class="k"><span class="cap-mark cap-open">\u25d0</span> once the charter is final</span>
+      <span class="k"><span class="cap-mark cap-cond">\u25cb</span> eligible, not assured</span>
+      <span class="k"><span class="cap-mark cap-no">\u2013</span> structurally foreclosed</span>
+    </div>
+    <p class="note" id="fit-read" style="margin-top:12px"></p>
+    <p class="tiny" style="margin-top:8px">Augustus scores 7.0 by construction \u2014 it is the reference,
+      not a ranked entry. A trust charter forecloses insured deposits, lending and the discount window
+      outright, which caps any trust-chartered rival at 4.0 however closely it matches the pitch.
+      Capability is read from charter class and public filings; it is not a judgement about intent.</p>
   </section>
 
   <section class="panel" aria-labelledby="shift-h">
@@ -779,6 +835,42 @@
       sources: []
     },
     {
+      id: "catena", name: "Catena Labs", group: "challenger", coverage: "none",
+      traction: 2.0, tech: 5.5, overlap: 3.0,
+      charter: "Catena Trust Bank, N.A. — OCC preliminary conditional approval 18 Sep 2026 (CD #1392)",
+      label: { dx: 14, dy: -13, anchor: "start" },
+      one: "Shares the AI-native vocabulary and almost nothing else: it governs what agents may do with money, it does not clear it.",
+      tractionEv: "Invite-only Private Access with spending limits, approved recipients and balance caps; no customers, balances or revenue disclosed. Fifteen to seventeen staff. Founded 2022 in Boston by Sean Neville, Circle co-founder and the charter application's named principal architect of USDC, with former Circle SVP Matt Venables.",
+      techEv: "Governed accounts and payment rails for AI agents — humans set the guardrails, agents execute. Open-source Agent Commerce Kit for agent identity and payments, now at v2; live on Arc, Circle's layer-1, with an x402-native payment profile. No proprietary stablecoin: the product is governed access to existing dollars.",
+      overlapEv: "Adjacent, not on top. A trust charter cannot take deposits or lend, so an agent that needs credit or settlement finality in central bank money still needs a bank underneath. Catena governs the layer above; Augustus is a candidate for the layer below.",
+      verdict: "Carried for completeness, not as a threat. The overlap is vocabulary — both sell \u201cmade for machines\u201d — but the customer and the balance sheet differ completely. Two relationship facts matter more than the competition: Neville is an angel investor in Augustus, and Catena runs on Circle's ecosystem, which is already an Augustus integration. If Catena picks a settlement bank for its fiat legs, Augustus should be in that conversation. Treat it as a prospective customer that happens to hold a charter.",
+      news: [
+        { d: "18 Sep 2026", t: "news", p: "OCC / Banking Dive", h: "OCC preliminarily approves Catena Trust Bank, N.A. (CD #1392); Neville named chairman, president and CEO of the bank", u: "https://www.bankingdive.com/news/occ-conditionally-approves-3-national-trust-charters/" },
+        { d: "20 May 2026", t: "press", p: "Catena Labs", h: "$30m Series A co-led by a16z crypto and Acrew at $235m post; files for a national trust charter; opens invite-only Private Access", u: "" },
+        { d: "Sep 2026", t: "news", p: "CoinGape", h: "Neville reportedly steps down from Circle's board to focus on Catena \u2014 single-source, not confirmed in a Circle filing", u: "" },
+        { d: "20 May 2025", t: "press", p: "Catena Labs", h: "Out of stealth with an $18m a16z crypto seed to build an \u201cAI-native financial institution\u201d; releases the open-source Agent Commerce Kit", u: "" }
+      ],
+      sources: []
+    },
+    {
+      id: "agora", name: "Agora (AUSD)", group: "challenger", coverage: "none",
+      traction: 4.5, tech: 6.5, overlap: 4.5,
+      charter: "Agora National Trust Bank — OCC preliminary conditional approval 18 Sep 2026 (CD #1393)",
+      label: { dx: 14, dy: -13, anchor: "start" },
+      one: "An issuer walking toward the bank: a stablecoin moving onshore into settlement and treasury, which is Augustus's territory approached from the coin side.",
+      tractionEv: "AUSD circulating supply ~$231\u2013271m across dated snapshots (Sep\u2013Oct 2026) \u2014 small next to USDC and USDT, but the only product in the chartered challenger set with a published daily reserve view. Named partners Polygon, Nonco, Flowdesk, VanEck, Conduit, Plume and Galaxy; reserves managed by VanEck and custodied at State Street. 46 staff; ~$61.5m raised across a Dragonfly seed and a Paradigm-led Series A.",
+      techEv: "Issued since Aug 2024 by Agora Bermuda under a Bermuda Monetary Authority Class F licence, live on 13+ networks with Wormhole and LayerZero deployments and zero-fee minting against USDC and USDT. Reserve yield is shared with distributing partners rather than retained. Issuance is expected to cut over from Bermuda to the national trust bank after final approval.",
+      overlapEv: "The stated roadmap moves Agora from issuer to \u201cunderlying financial infrastructure\u201d \u2014 settlement, treasury management and fiat connectivity for B2B payments. That edges into the Augustus product, but a trust charter cannot supply the fiat and credit layer itself, which is precisely what Augustus proposes to sell to issuers.",
+      verdict: "The relationship can run either way, and which way it runs turns on a question Augustus has not settled publicly. If Augustus holds to no own coin, Agora is a natural reserve-banking and settlement customer. If the Juno Moneta subsidiary issues, Augustus becomes a direct competitor to AUSD's white-label distributors. Watch which bank Agora picks for fiat connectivity and reserve banking after the cut-over; a Kraken Ventures position in Agora creates a shared-customer link with Augustus's anchor account.",
+      news: [
+        { d: "18 Sep 2026", t: "news", p: "OCC / Banking Dive", h: "OCC preliminarily approves Agora National Trust Bank (CD #1393) for stablecoin issuance and reserve maintenance in a non-fiduciary capacity, custody and investment advisory", u: "https://www.bankingdive.com/news/occ-conditionally-approves-3-national-trust-charters/" },
+        { d: "21 May 2026", t: "news", p: "ICBA", h: "ICBA urges the OCC to deny, arguing a national trust bank cannot engage in non-fiduciary activities", u: "" },
+        { d: "24 Apr 2026", t: "press", p: "Agora", h: "Files for a national trust bank charter \u2014 van Eck: \u201coperating without a U.S. federal charter means renting the rails in the world's most important financial market\u201d", u: "" },
+        { d: "Jul 2025", t: "press", p: "Agora", h: "$50m Series A led by Paradigm; white-label stablecoin product formally launches", u: "" }
+      ],
+      sources: []
+    },
+    {
       id: "anchorage", name: "Anchorage Digital", group: "challenger", coverage: "partial",
       traction: 7.0, tech: 7.5, overlap: 8,
       charter: "First OCC-chartered digital-asset bank (trust)",
@@ -1123,7 +1215,11 @@
         ["Capital raised", "$625m committed · $575m paid-in · opened with $635m"],
         ["Investors", "Palmer Luckey (lead), Peter Thiel, Lux Capital, Human Capital, Valor Equity, a16z, SV Angel"],
         ["Deposits", "$7.11bn deposits, $8.67bn assets at 30 Sep 2026 (call report, via CE Noticias Financieras 28 Nov); $7.1bn, 12% loan-to-deposit (Tiger TomorrowX notes, 18 Nov 2026); >$7bn (TBPN, 6 Oct 2026), from $4.6bn end-Jul and $1.1bn in Mar; ~90% of assets held as cash at other banks, ~$78M loans"],
+        ["Strategic investors", "SBI Holdings USA $100m (announced 2 Nov 2026, close n/d) and Robinhood Ventures Fund I $30m preferred (closed 17 Sep 2026); neither in PitchBook, and it is undisclosed whether either sits inside the reported $1.5bn round"],
+        ["Committed loans", ">$1.2bn (co-CEO, 25 Nov 2026) against $443m of net loans on the 30 Sep balance sheet — mostly undrawn"],
+        ["Q3 2026 result", "$10.5m net loss (via secondary coverage of the FT, 28 Nov 2026; call report not opened)"],
         ["Revenue", "~$112m annualised (Jul 2026) — an 85x multiple on the raise"],
+        ["Headcount", "145 (PitchBook, 3 Dec 2026) vs 34 (LinkedIn, Jul 2026) — the gap is wide enough that one is wrong or stale"],
         ["Products", "Fiat and stablecoin deposits, crypto- and GPU/TPU-backed lending, BaaS, treasury"],
         ["Customer read", "Tools for Humanity 10/10 on USDC off-ramp; Kraken cites execution issues"]
       ]
@@ -1153,6 +1249,33 @@
         ["Charter risk", "ICBA v. OCC (2 Oct 2026) seeks to void the non-fiduciary trust-charter authority this application relies on"],
         ["Model", "Named-account custody to cut nesting risk; USD and tokenized-asset clearing; explicitly no lending"],
         ["Customers", "European FIs, small and mid-market US banks, payroll operators, PSPs"]
+      ]
+    },
+    catena: {
+      pos: "An agent-governance layer that happens to hold a charter. It overlaps the Augustus narrative and not the Augustus business: no deposits, no credit, no FI clearing \u2014 and its founder is an Augustus angel.",
+      rows: [
+        ["Valuation", "$235m post-money ($205m pre), May 2026"],
+        ["Capital raised", "$48.0m \u2014 $18m seed (May 2025), $30m Series A (May 2026)"],
+        ["Investors", "a16z crypto and Acrew (Series A co-leads), Breyer, General Catalyst, QED, Oak HC/FT, IDG, Fin Capital, Circle Ventures, Coinbase Ventures"],
+        ["Founded", "2022 in Boston \u2014 Sean Neville (Circle co-founder) and Matt Venables (ex-Circle SVP); launched publicly May 2025"],
+        ["Headcount", "15 (PitchBook) \u2014 range 11\u201317 across sources"],
+        ["Live volume", "None disclosed \u2014 invite-only Private Access"],
+        ["Model", "Governed accounts and rails for AI agents; no proprietary stablecoin"],
+        ["Tiger link", "Neville is an angel investor in Augustus"]
+      ]
+    },
+    agora: {
+      pos: "The issuer moving onshore. Expanding from a coin into settlement, treasury and fiat connectivity \u2014 Augustus's territory from the other side \u2014 but structurally unable to supply the fiat and credit layer itself.",
+      rows: [
+        ["Valuation", "Not disclosed"],
+        ["Capital raised", "~$61.5m \u2014 $12m seed (Dragonfly, Apr 2024), ~$50m Series A (Paradigm, Jul 2025)"],
+        ["Investors", "Paradigm, Dragonfly, Wintermute, Galaxy, Consensys, General Catalyst, Hack VC, Kraken Ventures"],
+        ["Founded", "Oct 2023 \u2014 Nick van Eck (CEO), Drake Evans and Joe McGrady (both ex-Coinbase)"],
+        ["AUSD supply", "~$271m (15 Sep 2026); ~$231m (early Oct 2026) \u2014 moving snapshots, date-stamped"],
+        ["Headcount", "46"],
+        ["Economics", "Reserve yield shared with distributing partners, not retained; zero-fee minting against USDC and USDT"],
+        ["Reserves", "Managed by VanEck, custodied at State Street; published daily reserve view"],
+        ["Customers", "Polygon, Nonco, Flowdesk, VanEck, Conduit, Plume, Galaxy"]
       ]
     },
     anchorage: {
@@ -1284,7 +1407,84 @@
   /* Charter detail for the chartered challengers: instrument, how far through
      approval it actually is, and the dates. A conditional approval is not a
      charter — several of these cannot legally open yet. */
+  /* ------------------------------------------------- business-model fit
+     Structural capability, not commercial contest. Each competitor is scored
+     on the seven capabilities that define what Augustus is building, taken
+     from the AI-native bank comp set's charter-capability and moat analysis
+     (7 Dec 2026). The point of keeping this separate from the overlap score
+     is that the two disagree in both directions, and the disagreements are
+     the interesting part: an incumbent can have every capability and no
+     intent to sell against Augustus, while a trust-charter rival can sell
+     the same pitch and be structurally unable to honour it.
+
+     Values: "yes" today | "open" once the charter is final | "cond"
+     eligible or partial but not assured | "no" structurally foreclosed. */
+  const CAPS = [
+    ["dep",  "Insured deposits",      "Can take insured demand deposits."],
+    ["lend", "Lending",               "Can extend credit from its own balance sheet."],
+    ["cb",   "Central-bank settlement", "Settles in central bank money \u2014 a Federal Reserve master account or equivalent."],
+    ["intra","Intraday credit",       "Can advance intraday liquidity to a client mid-settlement."],
+    ["dw",   "Discount window",       "Has a central-bank liquidity backstop."],
+    ["always","24/7 settlement",      "Operates when the legacy rails are closed."],
+    ["neutral","Neutral rail",        "Sells clearing to other institutions rather than issuing its own coin or serving only its own book."]
+  ];
+
+  const MODEL = {
+    augustus:   { cls: "Balance-sheet bank",   c: ["open","open","open","open","open","yes","yes"] },
+    jpm:        { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","yes","cond"] },
+    citi:       { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","yes","cond"] },
+    stanchart:  { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","cond","cond"] },
+    hsbc:       { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","cond","no"] },
+    bny:        { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","cond","cond"] },
+    db:         { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","no","no"] },
+    tch:        { cls: "Network",              c: ["no","no","yes","no","no","cond","yes"] },
+    cari:       { cls: "Network",              c: ["no","no","cond","no","no","cond","yes"] },
+    column:     { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","yes","cond"] },
+    erebor:     { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","yes","cond"] },
+    openreserve:{ cls: "Balance-sheet bank",   c: ["open","open","open","open","open","yes","no"] },
+    lorum:      { cls: "Full-reserve fiduciary", c: ["no","no","cond","no","no","yes","yes"] },
+    anchorage:  { cls: "Full-reserve fiduciary", c: ["no","no","cond","no","no","yes","yes"] },
+    revolut:    { cls: "Balance-sheet bank",   c: ["open","open","open","open","open","cond","no"] },
+    lead:       { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","cond","cond"] },
+    crossriver: { cls: "Balance-sheet bank",   c: ["yes","yes","yes","yes","yes","cond","cond"] },
+    catena:     { cls: "Full-reserve fiduciary", c: ["no","no","cond","no","no","yes","yes"] },
+    agora:      { cls: "Issuer",               c: ["no","no","cond","no","no","yes","no"] },
+    circle:     { cls: "Issuer",               c: ["no","no","cond","no","no","yes","no"] },
+    ripple:     { cls: "Issuer",               c: ["no","no","cond","no","no","yes","no"] },
+    bvnk:       { cls: "Network",              c: ["no","no","no","no","no","yes","yes"] },
+    bridge:     { cls: "Issuer",               c: ["no","no","cond","no","no","yes","cond"] },
+    visa:       { cls: "Network",              c: ["no","no","no","no","no","cond","yes"] },
+    coinbase:   { cls: "Network",              c: ["no","no","cond","no","no","yes","no"] },
+    openusd:    { cls: "Issuer",               c: ["no","no","no","no","no","yes","no"] }
+  };
+
+  const CAP_W = { yes: 1, open: 1, cond: 0.5, no: 0 };
+  const CAP_GLYPH = { yes: "\u25cf", open: "\u25d0", cond: "\u25cb", no: "\u2013" };
+  const CAP_WORD = { yes: "yes", open: "once open", cond: "eligible, not assured", no: "no" };
+  function fitScore(id) {
+    const m = MODEL[id];
+    if (!m) return null;
+    return m.c.reduce((a, v) => a + CAP_W[v], 0);
+  }
+
   const CHARTERS = {
+    catena: [
+      ["Instrument", "National trust bank (OCC) \u2014 Catena Trust Bank, N.A., New York"],
+      ["Approval stage", "Preliminary conditional only \u2014 cannot open yet"],
+      ["Date received", "18 Sep 2026 (Corporate Decision #1392)"],
+      ["Capital condition", "$10m Tier 1; $5m or 50% of Tier 1 in eligible liquid assets; 180 days opex, three years"],
+      ["Deadlines", "Raise within 12 months; open within 18 months"],
+      ["Litigation risk", "ICBA v. OCC (2 Oct 2026) attacks the non-fiduciary trust-charter authority this approval runs through"]
+    ],
+    agora: [
+      ["Instrument", "National trust bank (OCC) \u2014 Agora National Trust Bank, New York"],
+      ["Approval stage", "Preliminary conditional only \u2014 cannot open yet"],
+      ["Date received", "18 Sep 2026 (Corporate Decision #1393; charter no. 27207)"],
+      ["Scope approved", "Stablecoin issuance and reserve maintenance in a non-fiduciary capacity, digital-asset custody, investment advisory"],
+      ["Capital condition", "$10m Tier 1 within 12 months; liquidity conditions as for Catena; pre-opening examination"],
+      ["Cut-over", "Issuance expected to move from Agora Bermuda Ltd to the trust bank after final approval"],
+      ["Opposition", "ICBA urged denial (21 May 2026), arguing a national trust bank cannot conduct non-fiduciary activities"]
+    ],
     column: [
       ["Instrument", "National bank charter (OCC) — full-service, FDIC-insured"],
       ["Approval stage", "Full and operating"],
@@ -1650,7 +1850,66 @@
   function hideTip() { tip.hidden = true; }
 
   /* ------------------------------------------------------------------ boot */
-  function renderAll() { renderMatrix(); renderBars(); renderTable(); renderDossier(); }
+  function renderFit() {
+    const rows = visible()
+      .filter(d => MODEL[d.id])
+      .map(d => ({ d, s: fitScore(d.id) }))
+      .sort((a, b) => b.s - a.s || a.d.name.localeCompare(b.d.name));
+
+    const aug = MODEL.augustus;
+    const cells = m => m.c.map((v, i) =>
+      `<td class="cap"><span class="cap-mark cap-${v}" title="${esc(CAPS[i][1])}: ${esc(CAP_WORD[v])}">${CAP_GLYPH[v]}</span></td>`
+    ).join("");
+
+    const augRow = `
+      <tr class="fit-ref">
+        <td><strong>Augustus</strong> <span class="tiny">reference</span></td>
+        <td><span class="fit-class">${esc(aug.cls)}</span></td>
+        ${cells(aug)}
+        <td><span class="fit-score">7.0 / 7</span></td>
+      </tr>`;
+
+    document.getElementById("fit-body").innerHTML = augRow + rows.map(({ d, s }) => {
+      const m = MODEL[d.id];
+      return `
+      <tr data-id="${d.id}" tabindex="0">
+        <td>${esc(d.name)}</td>
+        <td><span class="fit-class">${esc(m.cls)}</span></td>
+        ${cells(m)}
+        <td>
+          <span class="fit-score">${s.toFixed(1)} / 7</span>
+          <span class="fit-bar"><span style="width:${(s / 7 * 100).toFixed(1)}%"></span></span>
+        </td>
+      </tr>`;
+    }).join("");
+
+    /* The read is derived, never written down, so it cannot contradict the
+       scores above after a weekly rescore. Capability is put on the same
+       0-10 scale as overlap so the two are comparable. */
+    const gap = rows.map(({ d, s }) => ({ n: d.name, g: (s / 7 * 10) - d.overlap }));
+    const latent = gap.slice().sort((a, b) => b.g - a.g).filter(x => x.g > 1.5).slice(0, 3);
+    const narrative = gap.slice().sort((a, b) => a.g - b.g).filter(x => x.g < -1.5).slice(0, 3);
+    const names = a => a.map(x => esc(x.n)).join(", ");
+    const parts = [];
+    if (latent.length) parts.push(`<strong>Capability without contest:</strong> ${names(latent)} ` +
+      `could do more of this than ${latent.length > 1 ? "they are" : "it is"} currently selling against Augustus \u2014 ` +
+      `latent competition, not live.`);
+    if (narrative.length) parts.push(`<strong>Contest without capability:</strong> ${names(narrative)} ` +
+      `${narrative.length > 1 ? "sell" : "sells"} harder against Augustus than the charter structurally supports \u2014 ` +
+      `the pitch outruns what the balance sheet can honour.`);
+    document.getElementById("fit-read").innerHTML = parts.length
+      ? parts.join(" ")
+      : "No competitor's capability and contest scores diverge by more than 1.5 points this week.";
+
+    document.querySelectorAll("#fit-body tr[data-id]").forEach(tr => {
+      tr.addEventListener("click", () => select(tr.dataset.id));
+      tr.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); select(tr.dataset.id); }
+      });
+    });
+  }
+
+  function renderAll() { renderMatrix(); renderBars(); renderTable(); renderFit(); renderDossier(); }
 
   buildChips();
   wireSort();
